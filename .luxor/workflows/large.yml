@@ -1,7 +1,5 @@
 name: Large CI
-on:
-  push:
-    branches: [large-ci]
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:
