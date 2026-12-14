@@ -1,27 +1,29 @@
 name: Python parallel trials
-on: [workflow_dispatch]
+on: [push]
 permissions:
   contents: read
 jobs:
+  plan:
+    runs-on: luxor-ubuntu-medium-4c-8g
+    outputs:
+      count: ${{ steps.plan.outputs.shard-count }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash bench/setup-split.sh
+      - id: plan
+        run: cd bench/python && ../../.tools/luxor test plan --framework pytest --target 1s --job shards --initial-shards 2 --max-shards 2
   shards:
+    needs: plan
     runs-on: luxor-ubuntu-medium-4c-8g
     strategy:
       matrix:
-        shard: [0, 1]
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - run: bash bench/setup-split.sh
-      - run: cd bench/python && ../../.tools/luxor test split --framework pytest --shards 2 --index ${{ matrix.shard }} -- .venv/bin/python -m pytest -v --junitxml=reports/junit.xml
-  forked:
-    runs-on: luxor-ubuntu-medium-4c-8g
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - run: bash bench/setup-split.sh
-      - uses: luxor/fork@v1
-        with:
-          copies: 2
-      - run: cd bench/python && ../../.tools/luxor test split --framework pytest --shards "$LUXOR_FORK_COUNT" --index "$LUXOR_FORK_INDEX" -- .venv/bin/python -m pytest -v --junitxml=reports/junit.xml
+      - run: cd bench/python && ../../.tools/luxor test split --framework pytest --shards ${{ needs.plan.outputs.count }} --index ${{ matrix.shard }} -- .venv/bin/python -m pytest -v --junitxml=reports/junit.xml
