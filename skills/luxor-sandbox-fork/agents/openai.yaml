@@ -1,0 +1,3 @@
+interface:
+  display_name: "Luxor Sandbox Fork"
+  short_description: "Run isolated trials in forked Luxor sandboxes"

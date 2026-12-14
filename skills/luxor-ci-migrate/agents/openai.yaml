@@ -1,0 +1,3 @@
+interface:
+  display_name: "Luxor CI Migrate"
+  short_description: "Plan a safe migration and compare shadow runs"

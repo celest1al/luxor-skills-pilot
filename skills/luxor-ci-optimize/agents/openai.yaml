@@ -1,0 +1,3 @@
+interface:
+  display_name: "Luxor CI Optimize"
+  short_description: "Compare test sharding and forks after setup"
