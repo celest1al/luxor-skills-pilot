@@ -2,101 +2,134 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Luxor Skills · CI and sandboxes</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="only dark" />
+    <meta name="theme-color" content="#212121" />
+    <title>Agent skills | Luxor.ai</title>
     <meta
       name="description"
-      content="Give your coding agent a ready-to-use prompt to preview Luxor CI, compare runs, optimize tests or plan a sandbox fork."
+      content="Use Luxor skills to preview a CI migration, compare runs, optimize tests or plan sandbox forks."
     />
-    <meta name="theme-color" content="#000000" />
     <link rel="icon" href="assets/glyph.svg" />
     <link
       rel="preload"
-      href="assets/inter-tight.woff2"
+      href="assets/inter.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=10d8d78b933c" />
   </head>
   <body>
     <header class="bar">
+      <button
+        id="menu"
+        aria-haspopup="dialog"
+        aria-controls="drawer"
+        aria-label="Choose a task"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M2 5h16M2 10h16M2 15h16" />
+        </svg>
+      </button>
       <a class="brand" href="https://luxor.ai/"
-        ><img src="assets/luxor.svg" alt="Luxor.ai" width="139" height="24"
+        ><img src="assets/luxor.svg" alt="Luxor.ai" width="162" height="28"
       /></a>
+      <span class="product">Skills</span>
+      <a class="docs" href="https://luxor.ai/docs">Docs</a>
       <a id="github" href="https://github.com/celest1al/luxor-skills-pilot"
-        ><span class="roll" data-text="GitHub"><span>GitHub</span></span>
-        <span aria-hidden="true">↗</span></a
+        >GitHub ↗</a
       >
     </header>
-    <main class="wrap">
-      <section class="hero">
-        <h1>Agent skills</h1>
-        <p>Choose a task, then paste the prompt into your coding agent.</p>
-      </section>
-      <noscript
-        >JavaScript is required for the picker. Use the GitHub link above for
-        all commands.</noscript
-      >
-      <div class="layout">
-        <nav id="tasks" aria-label="Choose a task"></nav>
-        <section class="panel" aria-label="Task instructions">
-          <div class="top">
+    <dialog id="drawer" aria-label="Choose a task">
+      <div class="drawerHead">
+        Agent skills<button id="close" aria-label="Close menu">×</button>
+      </div>
+    </dialog>
+    <div class="layout">
+      <aside id="sidebar">
+        <nav id="tasks" aria-label="Choose a task"><p>Agent skills</p></nav>
+      </aside>
+      <main>
+        <article>
+          <header class="intro">
+            <div class="top">
+              <button id="choose" aria-haspopup="dialog" aria-controls="drawer">
+                Agent skills <span aria-hidden="true">⌄</span>
+              </button>
+              <span id="category"></span>
+              <button id="share">
+                <svg aria-hidden="true" viewBox="0 0 20 20">
+                  <path
+                    d="M8 6l2-2a4.25 4.25 0 016 6l-2 2M6 8l-2 2a4.25 4.25 0 006 6l2-2M7 13l6-6"
+                  /></svg
+                >Copy link
+              </button>
+            </div>
+            <h1 id="title">Agent skills</h1>
+            <p id="result"></p>
+            <noscript
+              >Enable JavaScript to choose a task or use the GitHub link above
+              for instructions.</noscript
+            >
+          </header>
+          <section class="panel" aria-label="Task instructions">
             <div class="modes" role="group" aria-label="How to use">
               <button id="once" aria-pressed="true">Try once</button>
               <button id="install" aria-pressed="false">
                 Install in project
               </button>
             </div>
-            <button id="share" title="Copy link to this task">
-              <svg aria-hidden="true" viewBox="0 0 20 20">
-                <path
-                  d="M8 6l2-2a4.25 4.25 0 016 6l-2 2M6 8l-2 2a4.25 4.25 0 006 6l2-2M7 13l6-6"
-                /></svg
-              >Copy link
-            </button>
-          </div>
-          <div id="options" hidden>
-            <label>Agent<select id="agent"></select></label>
-            <label
-              >Install with<select id="tool">
-                <option value="npx">npx skills</option>
-                <option value="gh">GitHub CLI</option>
-              </select></label
-            >
-          </div>
-          <div id="setup" hidden>
-            <h2>1. Run in your project</h2>
-            <div class="console">
-              <code id="command"></code
-              ><button id="copyCommand">Copy command</button>
+            <div class="content">
+              <div id="options" hidden>
+                <label>Agent<select id="agent"></select></label>
+                <label
+                  >Install with<select id="tool">
+                    <option value="npx">npx skills</option>
+                    <option value="gh">GitHub CLI</option>
+                  </select></label
+                >
+              </div>
+              <div id="setup" hidden>
+                <h2>1. Run in your project</h2>
+                <div class="console">
+                  <code id="command"></code
+                  ><button id="copyCommand">Copy command</button>
+                </div>
+                <p class="small" id="installNote"></p>
+              </div>
+              <h2 id="heading">Paste into your coding agent</h2>
+              <div id="prompt"></div>
+              <div class="actions">
+                <button class="primary" id="copyPrompt">
+                  <svg aria-hidden="true" viewBox="0 0 20 20">
+                    <rect x="7" y="7" width="10" height="10" rx="1.5" />
+                    <path d="M13 5V3H3v10h2" /></svg
+                  >Copy prompt
+                </button>
+                <a id="source">Read skill ↗</a>
+              </div>
+              <p id="note" class="small"></p>
+              <div id="status" role="status"></div>
             </div>
-            <p id="installNote" class="small"></p>
-          </div>
-          <h2 id="heading">Paste into your coding agent</h2>
-          <div id="prompt"></div>
-          <div class="buttons">
-            <button class="primary" id="copyPrompt">
-              <svg aria-hidden="true" viewBox="0 0 20 20">
-                <rect x="7" y="7" width="10" height="10" rx="1.5" />
-                <path d="M13 5V3H3v10h2" /></svg
-              ><span class="roll" data-text="Copy prompt"
-                ><span>Copy prompt</span></span
-              ></button
-            ><a id="source">Read skill ↗</a>
-          </div>
-          <p id="note" class="small"></p>
-          <div class="outcome">
-            <b>Expected result</b><span id="result"></span>
-          </div>
-          <div id="status" role="status"></div>
-        </section>
-      </div>
-      <footer>
-        <span>Luxor Skills · Community pilot</span
-        ><a id="evidence">See benchmark results ↗</a>
-      </footer>
-    </main>
-    <script type="module" src="app.js"></script>
+          </section>
+          <footer>
+            <span>Community pilot</span><a id="evidence">Benchmark results ↗</a>
+          </footer>
+        </article>
+      </main>
+      <aside class="rail">
+        <p>About this task</p>
+        <strong id="hint"></strong>
+        <p>
+          Each prompt starts with a review. Review your agent’s actions before
+          approving a run.
+        </p>
+      </aside>
+    </div>
+    <script type="module" src="app.js?v=fd13eee301a3"></script>
   </body>
 </html>

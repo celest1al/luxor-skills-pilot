@@ -1,4 +1,4 @@
-import { agents, handoff, repo, tasks } from "./catalog.js";
+import { agents, handoff, repo, tasks } from "./catalog.js?v=c34780eb54a5";
 const el = (id) => document.getElementById(id);
 const paths = {
   migrate:
@@ -12,15 +12,38 @@ for (const [value, label] of Object.entries(agents))
 for (const t of tasks) {
   const link = document.createElement("a");
   link.href = "#" + t.id;
-  link.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[t.id]}"/></svg><span>${t.title}<small>${t.hint}</small></span><span aria-hidden="true">›</span>`;
+  link.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[t.id]}"/></svg><span>${t.title}</span>`;
   el("tasks").append(link);
 }
+const drawer = el("drawer");
+const narrow = matchMedia("(max-width: 900px)");
+function placeNav() {
+  drawer.close();
+  (narrow.matches ? drawer : el("sidebar")).append(el("tasks"));
+}
+placeNav();
+narrow.addEventListener("change", placeNav);
+el("menu").onclick = el("choose").onclick = (event) => {
+  drawer.classList.toggle("pointer", event.detail > 0);
+  drawer.showModal();
+};
+el("close").onclick = () => drawer.close();
+el("tasks").onclick = (event) => {
+  if (event.target.closest("a")) drawer.close();
+};
+drawer.onclick = (event) => {
+  if (event.clientX > drawer.getBoundingClientRect().right) drawer.close();
+};
 let mode = "once";
 let timer;
 function render() {
   const task = tasks.find((t) => location.hash === "#" + t.id) ?? tasks[0];
   const once = mode === "once";
-  for (const a of el("tasks").children)
+  el("title").textContent = task.title;
+  document.title = task.title + " | Luxor Skills";
+  el("category").textContent = task.id === "fork" ? "Sandboxes" : "Luxor CI";
+  el("hint").textContent = task.hint;
+  for (const a of el("tasks").querySelectorAll("a"))
     a.setAttribute("aria-current", a.hash === "#" + task.id ? "true" : "false");
   for (const id of ["once", "install"])
     el(id).setAttribute("aria-pressed", String(mode === id));

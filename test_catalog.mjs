@@ -81,3 +81,12 @@ test("CLI defaults to Codex and rejects unsupported arguments", () => {
     assert.equal(result.stdout, "");
   }
 });
+
+test("the picker requests fresh assets whenever their content changes", () => {
+  const result = spawnSync(
+    process.execPath,
+    ["version-assets.mjs", "--check"],
+    { encoding: "utf8" },
+  );
+  assert.equal(result.status, 0, result.stderr);
+});
