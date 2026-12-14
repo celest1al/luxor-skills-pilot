@@ -12,16 +12,16 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - run: cd bench/python && python3 -m venv .venv && .venv/bin/python -m pip install --disable-pip-version-check --no-cache-dir -r requirements.txt
-      - run: cd bench/python && luxor test split --framework pytest --shards 2 --index ${{ matrix.shard }} -- .venv/bin/python -m pytest -v --junitxml=reports/junit.xml
+      - run: bash bench/setup-split.sh
+      - run: cd bench/python && ../../.tools/luxor test split --framework pytest --shards 2 --index ${{ matrix.shard }} -- .venv/bin/python -m pytest -v --junitxml=reports/junit.xml
   forked:
     runs-on: luxor-ubuntu-medium-4c-8g
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - run: cd bench/python && python3 -m venv .venv && .venv/bin/python -m pip install --disable-pip-version-check --no-cache-dir -r requirements.txt
+      - run: bash bench/setup-split.sh
       - uses: luxor/fork@v1
         with:
           copies: 2
-      - run: cd bench/python && luxor test split --framework pytest --shards "$LUXOR_FORK_COUNT" --index "$LUXOR_FORK_INDEX" -- .venv/bin/python -m pytest -v --junitxml=reports/junit.xml
+      - run: cd bench/python && ../../.tools/luxor test split --framework pytest --shards "$LUXOR_FORK_COUNT" --index "$LUXOR_FORK_INDEX" -- .venv/bin/python -m pytest -v --junitxml=reports/junit.xml
