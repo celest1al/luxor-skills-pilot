@@ -38,3 +38,7 @@ gh api 'repos/celest1al/luxor-skills-pilot/commits/dcb388f670b56f4368f28375a176e
 ```
 
 Run `python3 -m unittest discover -v` for local tests. Both CI workflows run on pushes to this pilot. Remove the Luxor workflow to end the shadow trial here.
+
+## Live benchmarks
+
+[See six paired trials, trace timings and costs](bench/RESULTS.md). The language benchmarks, fixed shard and fork experiment, and automatic planner are manual workflows. The small pilot test still runs on push. For a fresh test of the planner, run the automatic workflow twice on the same branch so its first run can supply history.

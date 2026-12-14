@@ -10,7 +10,7 @@ Collect recent comparable workflow links. Trace the longest dependency path, sep
 ## Choose a split
 
 - If queueing dominates, adding jobs may make it worse. If one file dominates, file-level distribution cannot divide it. Surface the bottleneck first.
-- For independent tests, start with two matrix legs using `strategy.matrix.shard: [0, 1]`. Keep checkout and setup in each leg. Run `luxor test split --help` inside the job first. The default image may lack the CLI and older releases may lack this command. Install a reviewed CLI release before the split or fork. Version 2.27.1 passed the pilot. See [the pilot setup](https://github.com/celest1al/luxor-skills-pilot/blob/e7bfe17/bench/setup-split.sh) when available. Put the binary on PATH or use its absolute path.
+- For independent tests, start with two matrix legs using `strategy.matrix.shard: [0, 1]`. Keep checkout and setup in each leg. Run `luxor test split --help` inside the job first. The default image may lack the CLI and older releases may lack this command. Install a reviewed CLI release before the split or fork. Version 2.27.1 passed the pilot. Use the official installer with a pinned version and checksum verification. Put the binary on PATH or use its absolute path.
 - When setup dominates and local state can be cloned safely, replace the shard matrix with a fork after setup. Matrix legs multiply copies. Never duplicate external writers, live external connections, shared database mutations or deploy steps. Use separate service namespaces and artifact names per copy.
 
 For a pytest matrix, replace only the test step, preserving suite filters and working directory.
