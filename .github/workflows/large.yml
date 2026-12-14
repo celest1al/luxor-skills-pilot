@@ -104,10 +104,15 @@ jobs:
           DJANGO_CORE: ${{ needs.django-core.outputs.count }}
         run: |
           set -eu
+          test "$ZAP" = 803
+          test "$ZOD" = 544
+          test "$DJANGO_ORM" = 2287
+          test "$DJANGO_WEB" = 3311
+          test "$DJANGO_FORMS" = 2194
+          test "$DJANGO_CORE" = 4172
           total=0
           for suite in ZAP ZOD DJANGO_ORM DJANGO_WEB DJANGO_FORMS DJANGO_CORE; do
             echo "$suite=${!suite}"
-            test "${!suite}" -gt 0
             total=$((total + ${!suite}))
           done
           echo "Reported total: $total"
