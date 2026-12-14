@@ -47,7 +47,23 @@ case "$1" in
     go mod verify
     go build ./...
     go vet ./...
-    go test -json -count=1 -race -coverprofile=coverage.out ./... > tests.json || { tail -60 tests.json; exit 1; }
+    go test -json -count=1 -race -coverprofile=coverage.out ./... > tests.json || {
+      python3 - <<'PYTHON'
+import json
+from collections import defaultdict, deque
+
+logs = defaultdict(lambda: deque(maxlen=18))
+with open("tests.json") as stream:
+    for line in stream:
+        event = json.loads(line)
+        key = (event.get("Package"), event.get("Test"))
+        if "Output" in event:
+            logs[key].append(event["Output"][:500])
+        if event["Action"] in ("fail", "build-fail"):
+            print(key, "".join(logs[key]))
+PYTHON
+      exit 1
+    }
     go tool cover -func=coverage.out | tail -1
     count=$(python3 -c 'import json; print(sum(1 for line in open("tests.json") if (row:=json.loads(line))["Action"]=="pass" and "Test" in row))')
     ;;
