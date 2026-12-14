@@ -1,12 +1,26 @@
-name: Pilot tests (Luxor shadow)
+name: Language benchmarks
 on: [push]
 permissions:
   contents: read
 jobs:
-  test:
+  go:
     runs-on: luxor-ubuntu-medium-4c-8g
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -v
+      - run: bash bench/run.sh go
+  python:
+    runs-on: luxor-ubuntu-medium-4c-8g
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash bench/run.sh python
+  typescript:
+    runs-on: luxor-ubuntu-medium-4c-8g
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash bench/run.sh typescript
