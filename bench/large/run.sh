@@ -24,12 +24,14 @@ trap 'rm -rf "$work"' EXIT
 cd "$work"
 curl --retry 2 --max-time 90 -fsSL "https://codeload.github.com/$repo/tar.gz/$rev" -o source.tgz
 echo "$digest  source.tgz" | sha256sum -c -
-tar xzf source.tgz --strip-components=1
+mkdir "$1"
+tar xzf source.tgz --strip-components=1 -C "$1"
+cd "$1"
 case "$1" in
   django)
     python --version
     python -m pip install --disable-pip-version-check --no-cache-dir asgiref==3.9.1 sqlparse==0.5.3 tzdata==2025.2 pillow==11.3.0 PyYAML==6.0.2 Jinja2==3.1.6 MarkupSafe==3.0.2
-    export PYTHONPATH="$work"
+    export PYTHONPATH="$PWD"
     case "$2" in
       orm) set -- aggregation aggregation_regress annotations queries expressions expressions_case expressions_window db_functions lookup prefetch_related select_related select_related_regress queryset_pickle bulk_create constraints composite_pk indexes transactions transaction_hooks ;;
       web) set -- admin_views admin_widgets admin_inlines admin_filters admin_checks admin_changelist admin_utils admin_registration auth_tests contenttypes_tests sessions_tests messages_tests csrf_tests test_client test_client_regress generic_views requests_tests responses ;;
