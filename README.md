@@ -1,6 +1,6 @@
 # Luxor skills
 
-Try Luxor CI alongside GitHub Actions, tune an existing pipeline or run parallel sandbox experiments. This private pilot requires repository access. Review the skill and scripts before installing.
+Try Luxor CI alongside GitHub Actions, tune an existing pipeline or run parallel sandbox experiments. Review the skill and scripts before installing.
 
 ## Install in your project
 
@@ -8,7 +8,7 @@ Try Luxor CI alongside GitHub Actions, tune an existing pipeline or run parallel
 npx skills add celest1al/luxor-skills-pilot --skill luxor-ci-migrate -a codex -a claude-code
 ```
 
-Select the agents you use. Substitute another skill name below to install it. If your Git client cannot clone the private repository via HTTPS, clone it with your authenticated GitHub CLI and pass its absolute local path to `npx skills add`.
+Select the agents you use. Substitute another skill name below to install it. Use `--skill '*'` to install all three. Running Luxor jobs and sandboxes requires access to a Luxor workspace.
 
 ## Prompts to try
 
