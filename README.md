@@ -2,6 +2,22 @@
 
 Try Luxor CI alongside GitHub Actions, tune an existing pipeline or run parallel sandbox experiments. Review the skill and scripts before installing.
 
+**[Choose a task](https://celest1al.github.io/luxor-skills-pilot/)** · [Preview a migration](https://celest1al.github.io/luxor-skills-pilot/#migrate) · [Compare runs](https://celest1al.github.io/luxor-skills-pilot/#compare) · [Optimize CI](https://celest1al.github.io/luxor-skills-pilot/#optimize) · [Plan a fork](https://celest1al.github.io/luxor-skills-pilot/#fork)
+
+Choose **Try once**, copy the prompt and paste it into your coding agent in the target project. The agent uses Node.js and npx to download the skill temporarily. Each starter prompt stops at a review. To keep a skill, choose **Install in project**, select your agent and run the displayed command before pasting the prompt.
+
+## Terminal picker
+
+With Node.js 18+ in a clone of this repo, run:
+
+```sh
+node cli.mjs list
+node cli.mjs prompt migrate
+node cli.mjs command optimize claude-code gh
+```
+
+This standalone pilot prints prompts or commands. It does not change your project or add a subcommand to the Luxor CLI. See [distribution research](research/distribution.md) for references and proposed app and CLI entry points.
+
 ## Install in your project
 
 ```sh
@@ -37,7 +53,7 @@ gh api 'repos/celest1al/luxor-skills-pilot/commits/dcb388f670b56f4368f28375a176e
   python3 skills/luxor-ci-migrate/scripts/compare.py test
 ```
 
-Run `python3 -m unittest discover -v` for local tests. Both CI workflows run on pushes to this pilot. Remove the Luxor workflow to end the shadow trial here.
+Run `python3 -m unittest discover -v` and `npm test` for local tests. Both CI workflows run on pushes to this pilot. Remove the Luxor workflow to end the shadow trial here.
 
 ## Live benchmarks
 

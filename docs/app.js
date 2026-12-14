@@ -1,0 +1,84 @@
+import { agents, handoff, repo, tasks } from "./catalog.js";
+const el = (id) => document.getElementById(id);
+const paths = {
+  migrate:
+    "M3 5h9m-4-4 4 4-4 4M21 19h-9m4-4-4 4 4 4M3 9v7a3 3 0 0 0 3 3h1m14-4V8a3 3 0 0 0-3-3h-1",
+  compare: "M4 20V9h5v11zM15 20V4h5v16z",
+  optimize: "M3 18a10 10 0 1 1 18 0M12 15l5-6M3 18h18",
+  fork: "M12 21v-5a4 4 0 0 0-4-4 3 3 0 0 1-3-3V3m7 13a4 4 0 0 1 4-4 3 3 0 0 0 3-3V3M2 6l3-3 3 3m8 0 3-3 3 3",
+};
+for (const [value, label] of Object.entries(agents))
+  el("agent").add(new Option(label, value));
+for (const t of tasks) {
+  const link = document.createElement("a");
+  link.href = "#" + t.id;
+  link.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[t.id]}"/></svg><span>${t.title}<small>${t.hint}</small></span><span aria-hidden="true">›</span>`;
+  el("tasks").append(link);
+}
+let mode = "once";
+let timer;
+function render() {
+  const task = tasks.find((t) => location.hash === "#" + t.id) ?? tasks[0];
+  const once = mode === "once";
+  for (const a of el("tasks").children)
+    a.setAttribute("aria-current", a.hash === "#" + task.id ? "true" : "false");
+  for (const id of ["once", "install"])
+    el(id).setAttribute("aria-pressed", String(mode === id));
+  el("options").hidden = el("setup").hidden = once;
+  el("heading").textContent = once
+    ? "Paste into your coding agent"
+    : "2. Ask your agent";
+  const { command, prompt } = handoff(
+    task,
+    mode,
+    el("agent").value,
+    el("tool").value,
+  );
+  el("command").textContent = command;
+  el("prompt").textContent = prompt;
+  el("note").textContent = once
+    ? "Requires Node.js and npx. The skill downloads to a temporary folder. Your agent may ask to run the command."
+    : "Start a new agent session if the skill is not visible.";
+  el("installNote").textContent =
+    el("tool").value === "gh"
+      ? "Requires a GitHub CLI with gh skill support. Review the files before use."
+      : "Requires Node.js and npx. Review the project files before committing.";
+  el("result").textContent = task.outcome;
+  el("source").href =
+    `https://github.com/${repo}/tree/main/skills/${task.skill}`;
+  el("evidence").href =
+    `https://github.com/${repo}/blob/main/bench/${task.id === "fork" ? "" : "large/"}RESULTS.md`;
+  el("status").textContent = "";
+  el("fallback")?.remove();
+}
+for (const id of ["once", "install"])
+  el(id).onclick = () => {
+    mode = id;
+    render();
+  };
+for (const id of ["agent", "tool"]) el(id).onchange = render;
+window.addEventListener("hashchange", render);
+async function copy(value, label) {
+  clearTimeout(timer);
+  el("fallback")?.remove();
+  try {
+    await navigator.clipboard.writeText(value);
+    el("status").textContent = label + " copied";
+    timer = setTimeout(() => (el("status").textContent = ""), 2400);
+  } catch {
+    const box = document.createElement("textarea");
+    box.id = "fallback";
+    box.readOnly = true;
+    box.value = value;
+    box.setAttribute("aria-label", label);
+    el("status").textContent = "Select and copy the text below.";
+    el("status").after(box);
+    box.focus();
+    box.select();
+  }
+}
+el("copyCommand").onclick = () => copy(el("command").textContent, "Command");
+el("copyPrompt").onclick = () => copy(el("prompt").textContent, "Prompt");
+el("share").onclick = () =>
+  copy(el("tasks").querySelector("[aria-current=true]").href, "Task link");
+render();

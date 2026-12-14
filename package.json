@@ -1,0 +1,17 @@
+{
+  "type": "module",
+  "name": "luxor-skills-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Find Luxor agent skills and print project-specific prompts",
+  "bin": {
+    "luxor-skills": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "docs/catalog.js"
+  ],
+  "scripts": {
+    "test": "node --test test_catalog.mjs"
+  }
+}

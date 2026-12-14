@@ -9,7 +9,12 @@ Run this block from the repository root. Replace `test.yml` with the selected fi
   tmp=$(mktemp -d)
   mkdir -p "$tmp/.github/workflows"
   cp ".github/workflows/$file" "$tmp/.github/workflows/"
-  luxor ci migrate --dir "$tmp"
+  help=$(luxor ci migrate --help)
+  set -- --dir "$tmp"
+  case "$help" in
+    *--no-enable*) set -- "$@" --no-enable ;;
+  esac
+  luxor ci migrate "$@"
   test -f "$tmp/.luxor/workflows/$file"
   echo "Review $tmp/.luxor/workflows/$file"
 )

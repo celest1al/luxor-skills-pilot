@@ -3,7 +3,7 @@
 1. Match the repository, commit SHA and event. Check both logs for the same tools, test IDs, skips and artifacts. Report failures or differences before comparing speed.
 2. Use the helper only for one successful job per provider with the same check name. For other cases, match jobs manually. Never drop extra checks to force a match.
 
-From a project with the skill installed, replace `test` with the check name. This example uses the current commit. For older runs, replace `$(git rev-parse HEAD)` with their full SHA. Adjust the script path if installed elsewhere.
+Run from the target repository. For a one-time download or another install location, use the actual path to `scripts/compare.py` inside the skill directory. Replace `test` with the check name. This example uses the current commit. For older runs, replace `$(git rev-parse HEAD)` with their full SHA.
 
 ```sh
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)

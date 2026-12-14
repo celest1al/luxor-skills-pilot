@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Luxor Skills · CI and sandboxes</title>
+    <meta
+      name="description"
+      content="Give your coding agent a ready-to-use prompt to preview Luxor CI, compare runs, optimize tests or plan a sandbox fork."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M2 3h8v19h20v7H2zM14 3h7v8h9v7H14z"
+            /></svg
+          >Luxor <span>/</span> <strong>Skills</strong>
+        </div>
+        <a id="github" href="https://github.com/celest1al/luxor-skills-pilot"
+          >GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <h1>What should your agent do?</h1>
+          <p>Start with a read-only review of your CI or sandbox.</p>
+        </div>
+        <svg viewBox="0 0 240 94" class="tree" aria-hidden="true">
+          <g stroke="#7588d4" stroke-width="1.6" fill="none">
+            <path
+              d="M15 47H225M48 47C76 47 64 13 93 13H151C179 13 167 47 196 47M48 47C76 47 64 81 93 81H151C179 81 167 47 196 47"
+            />
+          </g>
+          <g stroke="#3956c4" stroke-width="2" fill="white">
+            <circle cx="15" cy="47" r="5" />
+            <circle cx="225" cy="47" r="5" />
+            <rect x="110" y="3" width="22" height="20" rx="5" />
+            <rect x="110" y="71" width="22" height="20" rx="5" />
+          </g>
+          <rect x="107" y="33" width="28" height="28" rx="7" fill="#3756d0" />
+          <path
+            d="m115 47 4 4 8-9"
+            stroke="white"
+            stroke-width="2.5"
+            fill="none"
+          />
+        </svg>
+      </section>
+      <noscript
+        >JavaScript is required for the picker. Use the GitHub link above for
+        all commands.</noscript
+      >
+      <div class="layout">
+        <nav id="tasks" aria-label="Choose a task"></nav>
+        <section class="panel" aria-label="Task instructions">
+          <div class="top">
+            <div class="modes" role="group" aria-label="How to use">
+              <button id="once" aria-pressed="true">Try once</button>
+              <button id="install" aria-pressed="false">
+                Install in project
+              </button>
+            </div>
+            <button id="share" title="Copy link to this task">Copy link</button>
+          </div>
+          <div id="options" hidden>
+            <label>Agent<select id="agent"></select></label>
+            <label
+              >Install with<select id="tool">
+                <option value="npx">npx skills</option>
+                <option value="gh">GitHub CLI</option>
+              </select></label
+            >
+          </div>
+          <div id="setup" hidden>
+            <h2>1. Run in your project</h2>
+            <div class="console">
+              <code id="command"></code
+              ><button id="copyCommand">Copy command</button>
+            </div>
+            <p id="installNote" class="small"></p>
+          </div>
+          <h2 id="heading">Paste into your coding agent</h2>
+          <div id="prompt"></div>
+          <div class="buttons">
+            <button class="primary" id="copyPrompt">Copy prompt</button
+            ><a id="source">Read skill ↗</a>
+          </div>
+          <p id="note" class="small"></p>
+          <div class="outcome">
+            <b>Expected result</b><span id="result"></span>
+          </div>
+          <div id="status" role="status"></div>
+        </section>
+      </div>
+      <footer>
+        <span>Community pilot · No account needed to browse</span
+        ><a id="evidence">See benchmark results ↗</a>
+      </footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

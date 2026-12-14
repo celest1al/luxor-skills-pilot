@@ -5,7 +5,7 @@ description: Preview a GitHub Actions migration to Luxor CI, run both in paralle
 
 # Try Luxor CI alongside GitHub Actions
 
-**Comparing existing runs?** Go straight to [Compare runs](references/compare.md). The importer supports GitHub Actions only.
+**Comparing existing runs?** Go straight to [Compare runs](references/compare.md). This guide covers GitHub Actions.
 
 ## 1. Preview
 
@@ -15,6 +15,12 @@ From the repository root, run these commands. Stop on errors. Keep credentials p
 git --no-optional-locks status --short
 luxor --version
 luxor status
+luxor ci migrate --help
+```
+
+Confirm that help lists `--dry-run`. If missing, stop and report the CLI version. Otherwise run only the preview.
+
+```sh
 luxor ci migrate --dry-run
 ```
 
