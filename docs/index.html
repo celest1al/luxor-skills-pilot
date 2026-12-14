@@ -8,50 +8,31 @@
       name="description"
       content="Give your coding agent a ready-to-use prompt to preview Luxor CI, compare runs, optimize tests or plan a sandbox fork."
     />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="assets/glyph.svg" />
+    <link
+      rel="preload"
+      href="assets/inter-tight.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <div class="wrap bar">
-        <div class="brand">
-          <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M2 3h8v19h20v7H2zM14 3h7v8h9v7H14z"
-            /></svg
-          >Luxor <span>/</span> <strong>Skills</strong>
-        </div>
-        <a id="github" href="https://github.com/celest1al/luxor-skills-pilot"
-          >GitHub ↗</a
-        >
-      </div>
+    <header class="bar">
+      <a class="brand" href="https://luxor.ai/"
+        ><img src="assets/luxor.svg" alt="Luxor.ai" width="139" height="24"
+      /></a>
+      <a id="github" href="https://github.com/celest1al/luxor-skills-pilot"
+        ><span class="roll" data-text="GitHub"><span>GitHub</span></span>
+        <span aria-hidden="true">↗</span></a
+      >
     </header>
     <main class="wrap">
       <section class="hero">
-        <div>
-          <h1>What should your agent do?</h1>
-          <p>Start with a read-only review of your CI or sandbox.</p>
-        </div>
-        <svg viewBox="0 0 240 94" class="tree" aria-hidden="true">
-          <g stroke="#7588d4" stroke-width="1.6" fill="none">
-            <path
-              d="M15 47H225M48 47C76 47 64 13 93 13H151C179 13 167 47 196 47M48 47C76 47 64 81 93 81H151C179 81 167 47 196 47"
-            />
-          </g>
-          <g stroke="#3956c4" stroke-width="2" fill="white">
-            <circle cx="15" cy="47" r="5" />
-            <circle cx="225" cy="47" r="5" />
-            <rect x="110" y="3" width="22" height="20" rx="5" />
-            <rect x="110" y="71" width="22" height="20" rx="5" />
-          </g>
-          <rect x="107" y="33" width="28" height="28" rx="7" fill="#3756d0" />
-          <path
-            d="m115 47 4 4 8-9"
-            stroke="white"
-            stroke-width="2.5"
-            fill="none"
-          />
-        </svg>
+        <h1>Agent skills</h1>
+        <p>Choose a task, then paste the prompt into your coding agent.</p>
       </section>
       <noscript
         >JavaScript is required for the picker. Use the GitHub link above for
@@ -67,7 +48,13 @@
                 Install in project
               </button>
             </div>
-            <button id="share" title="Copy link to this task">Copy link</button>
+            <button id="share" title="Copy link to this task">
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path
+                  d="M8 6l2-2a4.25 4.25 0 016 6l-2 2M6 8l-2 2a4.25 4.25 0 006 6l2-2M7 13l6-6"
+                /></svg
+              >Copy link
+            </button>
           </div>
           <div id="options" hidden>
             <label>Agent<select id="agent"></select></label>
@@ -89,7 +76,13 @@
           <h2 id="heading">Paste into your coding agent</h2>
           <div id="prompt"></div>
           <div class="buttons">
-            <button class="primary" id="copyPrompt">Copy prompt</button
+            <button class="primary" id="copyPrompt">
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <rect x="7" y="7" width="10" height="10" rx="1.5" />
+                <path d="M13 5V3H3v10h2" /></svg
+              ><span class="roll" data-text="Copy prompt"
+                ><span>Copy prompt</span></span
+              ></button
             ><a id="source">Read skill ↗</a>
           </div>
           <p id="note" class="small"></p>
@@ -100,7 +93,7 @@
         </section>
       </div>
       <footer>
-        <span>Community pilot · No account needed to browse</span
+        <span>Luxor Skills · Community pilot</span
         ><a id="evidence">See benchmark results ↗</a>
       </footer>
     </main>

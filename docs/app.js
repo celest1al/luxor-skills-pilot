@@ -35,9 +35,16 @@ function render() {
     el("tool").value,
   );
   el("command").textContent = command;
-  el("prompt").textContent = prompt;
+  const code = document.createElement("code");
+  code.textContent = command;
+  if (once) {
+    const [before, after] = prompt.split(command);
+    el("prompt").replaceChildren(before, code, after);
+  } else {
+    el("prompt").textContent = prompt;
+  }
   el("note").textContent = once
-    ? "Requires Node.js and npx. The skill downloads to a temporary folder. Your agent may ask to run the command."
+    ? "Requires Node.js and npx. Your agent downloads the skill to a temporary folder."
     : "Start a new agent session if the skill is not visible.";
   el("installNote").textContent =
     el("tool").value === "gh"
