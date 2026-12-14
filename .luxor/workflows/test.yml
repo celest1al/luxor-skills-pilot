@@ -1,4 +1,4 @@
-name: Pilot tests
+name: Pilot tests (Luxor shadow)
 on: [push]
 permissions:
   contents: read
