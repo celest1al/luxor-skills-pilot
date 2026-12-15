@@ -1,0 +1,3 @@
+interface:
+  display_name: "Plan a first sandbox"
+  short_description: "Prepare a repository smoke test"

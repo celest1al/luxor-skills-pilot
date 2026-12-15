@@ -1,4 +1,4 @@
-import { agents, handoff, repo, tasks } from "./catalog.js?v=c34780eb54a5";
+import { agents, handoff, repo, tasks } from "./catalog.js?v=2bf3ecaf823e";
 const el = (id) => document.getElementById(id);
 const paths = {
   migrate:
@@ -9,10 +9,13 @@ const paths = {
 };
 for (const [value, label] of Object.entries(agents))
   el("agent").add(new Option(label, value));
-for (const t of tasks) {
+for (const t of [...tasks].sort(
+  (a, b) =>
+    a.skill.startsWith("luxor-sandbox-") - b.skill.startsWith("luxor-sandbox-"),
+)) {
   const link = document.createElement("a");
   link.href = "#" + t.id;
-  link.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[t.id]}"/></svg><span>${t.title}</span>`;
+  link.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[t.id] ?? (t.skill.startsWith("luxor-sandbox-") ? paths.fork : paths.compare)}"/></svg><span>${t.title}</span>`;
   el("tasks").append(link);
 }
 const drawer = el("drawer");
@@ -41,7 +44,9 @@ function render() {
   const once = mode === "once";
   el("title").textContent = task.title;
   document.title = task.title + " | Luxor Skills";
-  el("category").textContent = task.id === "fork" ? "Sandboxes" : "Luxor CI";
+  el("category").textContent = task.skill.startsWith("luxor-sandbox-")
+    ? "Sandboxes"
+    : "Luxor CI";
   el("hint").textContent = task.hint;
   for (const a of el("tasks").querySelectorAll("a"))
     a.setAttribute("aria-current", a.hash === "#" + task.id ? "true" : "false");
@@ -77,7 +82,7 @@ function render() {
   el("source").href =
     `https://github.com/${repo}/tree/main/skills/${task.skill}`;
   el("evidence").href =
-    `https://github.com/${repo}/blob/main/bench/${task.id === "fork" ? "" : "large/"}RESULTS.md`;
+    `https://github.com/${repo}/blob/main/bench/${task.skill.startsWith("luxor-sandbox-") ? "" : "large/"}RESULTS.md`;
   el("status").textContent = "";
   el("fallback")?.remove();
 }

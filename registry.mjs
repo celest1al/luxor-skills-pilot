@@ -38,7 +38,7 @@ const skills = [...new Set(tasks.map((task) => task.skill))].map((name) => {
 });
 const prompts = tasks.map((task) => ({
   ...task,
-  prompt: `Read https://raw.githubusercontent.com/${repo}/${revision}/skills/${task.skill}/SKILL.md and use its instructions. Resolve relative links from that URL. ${task.request}`,
+  prompt: `If ${task.skill} is installed, use it. Otherwise follow this request directly. ${task.request}`,
 }));
 const json =
   JSON.stringify(

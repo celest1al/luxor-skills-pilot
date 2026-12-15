@@ -1,0 +1,3 @@
+interface:
+  display_name: "Plan a sandbox migration"
+  short_description: "Map an existing provider to Luxor"

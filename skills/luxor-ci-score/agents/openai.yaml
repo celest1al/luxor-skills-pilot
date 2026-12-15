@@ -1,0 +1,3 @@
+interface:
+  display_name: "Score a CI workflow"
+  short_description: "Check five workflow safeguards"

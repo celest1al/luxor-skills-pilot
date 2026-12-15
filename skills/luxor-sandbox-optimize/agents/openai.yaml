@@ -1,0 +1,3 @@
+interface:
+  display_name: "Reduce sandbox overhead"
+  short_description: "Measure startup and idle spend"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Plan a shadow benchmark"
+  short_description: "Compare identical test workloads"

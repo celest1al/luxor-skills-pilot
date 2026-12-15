@@ -1,0 +1,3 @@
+interface:
+  display_name: "Estimate CI spend"
+  short_description: "Account for parallel jobs and retries"

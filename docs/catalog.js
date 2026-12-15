@@ -43,6 +43,80 @@ export const tasks = [
     request:
       "Help me plan two experiments from a running Luxor sandbox. Ask for the parent ID and variants if missing. Check expiry, quota, shared writes and live connections without revealing secrets. Explain isolation, cost and cleanup. Stop before creating, changing or deleting any resource.",
   },
+  {
+    id: "analyze",
+    skill: "luxor-ci-analyze",
+    title: "Analyze CI performance",
+    hint: "Find where GitHub Actions spends time",
+    outcome:
+      "A bottleneck backed by run timings or a list of missing evidence.",
+    request:
+      "Review GitHub Actions workflows and up to five recent successful runs of one workflow on the same branch and event. Separate waiting from execution. Count overlapping time once on the longest dependency path. Identify one bottleneck with evidence. With YAML alone, label hypotheses and ask for run links. Do not edit files or start jobs.",
+  },
+  {
+    id: "benchmark",
+    skill: "luxor-ci-benchmark",
+    title: "Plan a shadow benchmark",
+    hint: "Compare identical test workloads",
+    outcome: "A paired trial plan with a clear rule for accepting results.",
+    request:
+      "Plan a test-only shadow benchmark on GitHub Actions and Luxor CI. Keep required checks intact. Exclude deploys, secrets and external writes. Require the same commit, event, commands, matrix, cache state, test IDs and skips. Reject mismatches, even if both runs pass. Treat fewer than three valid pairs as preliminary. Compare paired elapsed time and known costs only. Do not edit files or start jobs.",
+  },
+  {
+    id: "diagnose",
+    skill: "luxor-ci-diagnose",
+    title: "Diagnose a CI failure",
+    hint: "Separate failures from symptoms",
+    outcome:
+      "The first actionable failure, supporting evidence and one next check.",
+    request:
+      "Inspect a failed CI job and any existing retries. Ask for a run link or redacted excerpt if missing. Identify the first causal error, distinguish cancelled jobs and flag uncertain causes. A passing retry alone cannot prove flakiness. Never print secrets or rerun jobs. Do not edit files or start jobs.",
+  },
+  {
+    id: "score",
+    skill: "luxor-ci-score",
+    title: "Score a CI workflow",
+    hint: "Check five workflow safeguards",
+    outcome: "An evidence table with pass, fail and unknown for each check.",
+    request:
+      "Score one GitHub Actions workflow. Check explicit read-only token permissions, full SHA pins for external actions, explicit job timeouts, no continue-on-error on required tests and no secrets in pull request test jobs. Evaluate only the listed jobs. A single job can satisfy a check. Fail on a counterexample. Mark missing evidence or no applicable jobs unknown. Report passes over known checks and coverage out of five. Do not edit files or start jobs.",
+  },
+  {
+    id: "cost",
+    skill: "luxor-ci-cost",
+    title: "Estimate CI spend",
+    hint: "Account for parallel jobs and retries",
+    outcome: "A cost breakdown by runner with assumptions and missing rates.",
+    request:
+      "Estimate CI compute spend for a specified period. Count each job attempt once, including retries. Apply the supplied billing unit, rounding and rate per runner. For started minutes, show ceil(seconds / 60) per attempt before summing. Verify with a calculator. Sum parallel jobs separately. Label estimates and report unknown rates separately. Never treat missing costs as zero. Do not edit files or start jobs.",
+  },
+  {
+    id: "sandbox-create",
+    skill: "luxor-sandbox-create",
+    title: "Plan a first sandbox",
+    hint: "Prepare a repository smoke test",
+    outcome: "A minimal launch plan with an expiry and cleanup check.",
+    request:
+      "Plan a disposable Luxor sandbox for this repository. Infer the runtime and package manager from project files. Ask about conflicting versions, budget or access. Propose a minimal smoke test, resource limits, expiry and cleanup. Never upload files or secrets. Stop before creating, changing or deleting resources. Do not edit files or run code.",
+  },
+  {
+    id: "sandbox-optimize",
+    skill: "luxor-sandbox-optimize",
+    title: "Reduce sandbox overhead",
+    hint: "Measure startup and idle spend",
+    outcome: "One reversible experiment with a cost and readiness check.",
+    request:
+      "Review Luxor sandbox startup, utilization and idle billing. Ask for redacted timings and rates. Separate provisioning, setup and readiness. Propose one reversible change with a success check. Avoid snapshots containing secrets or live connections. Stop before creating, changing or deleting resources. Do not edit files or run code.",
+  },
+  {
+    id: "sandbox-migrate",
+    skill: "luxor-sandbox-migrate",
+    title: "Plan a sandbox migration",
+    hint: "Map an existing provider to Luxor",
+    outcome: "A compatibility checklist, isolated trial and rollback plan.",
+    request:
+      "Map the current sandbox provider to Luxor. Identify the SDK version, lifecycle, storage, networking and secret requirements. Mark unsupported or unverified features. Plan a disposable smoke test and rollback. Keep the current provider active. Stop before creating, changing or deleting resources. Do not edit files or run code.",
+  },
 ];
 
 export function handoff(task, mode = "once", agent = "codex", tool = "npx") {

@@ -24,7 +24,18 @@ This standalone pilot prints prompts or commands. It does not change your projec
 npx skills add celest1al/luxor-skills-pilot --skill luxor-ci-migrate -a codex -a claude-code
 ```
 
-Select the agents you use. Substitute another skill name below to install it. Use `--skill '*'` to install all three. Running Luxor jobs and sandboxes requires access to a Luxor workspace.
+Select the agents you use. Substitute another skill name below to install it. Use `--skill '*'` to install the full catalog. Running Luxor jobs and sandboxes requires access to a Luxor workspace.
+
+## Additional tasks
+
+- [Analyze CI performance](skills/luxor-ci-analyze/SKILL.md) — Find where GitHub Actions spends time.
+- [Plan a shadow benchmark](skills/luxor-ci-benchmark/SKILL.md) — Compare identical test workloads.
+- [Diagnose a CI failure](skills/luxor-ci-diagnose/SKILL.md) — Separate failures from symptoms.
+- [Score a CI workflow](skills/luxor-ci-score/SKILL.md) — Check five workflow safeguards.
+- [Estimate CI spend](skills/luxor-ci-cost/SKILL.md) — Account for parallel jobs and retries.
+- [Plan a first sandbox](skills/luxor-sandbox-create/SKILL.md) — Prepare a repository smoke test.
+- [Reduce sandbox overhead](skills/luxor-sandbox-optimize/SKILL.md) — Measure startup and idle spend.
+- [Plan a sandbox migration](skills/luxor-sandbox-migrate/SKILL.md) — Map an existing provider to Luxor.
 
 ## Prompts to try
 

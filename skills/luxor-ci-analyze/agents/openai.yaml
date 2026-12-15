@@ -1,0 +1,3 @@
+interface:
+  display_name: "Analyze CI performance"
+  short_description: "Find where GitHub Actions spends time"

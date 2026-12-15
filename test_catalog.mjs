@@ -12,7 +12,24 @@ function cli(...args) {
 
 test("task links are unique and listed", () => {
   const ids = tasks.map((t) => t.id);
-  assert.deepEqual(ids, ["migrate", "compare", "optimize", "fork"]);
+  assert.deepEqual(ids, [
+    "migrate",
+    "compare",
+    "optimize",
+    "fork",
+    "analyze",
+    "benchmark",
+    "diagnose",
+    "score",
+    "cost",
+    "sandbox-create",
+    "sandbox-optimize",
+    "sandbox-migrate",
+  ]);
+  assert.deepEqual(
+    Object.keys(JSON.parse(readFileSync("evals/cases.json", "utf8"))),
+    ids,
+  );
   const result = cli("list");
   assert.equal(result.status, 0);
   for (const task of tasks) assert.ok(result.stdout.includes(task.title));

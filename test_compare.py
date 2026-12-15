@@ -1,10 +1,11 @@
+import argparse
 import sys
 import unittest
 from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "skills/luxor-ci-migrate/scripts"))
-from compare import compare
+from compare import compare, price
 
 
 class Comparison(unittest.TestCase):
@@ -18,6 +19,11 @@ class Comparison(unittest.TestCase):
         ]
         self.data = dict(total_count=3, check_runs=self.checks)
 
+    def test_price(self):
+        self.assertEqual(price("0.03"), Decimal("0.03"))
+        with self.assertRaises(argparse.ArgumentTypeError):
+            price("unknown")
+
     def test_rounding(self):
         self.checks[1]["completed_at"] = "2026-01-01T00:00:05Z"
         result = compare(self.data, "test", Decimal("0.006"), Decimal("0.012"))
@@ -28,7 +34,7 @@ class Comparison(unittest.TestCase):
         self.assertIsNone(compare(self.data, "test")["estimated_delta_usd"])
 
     def test_reject_incomparable(self):
-        for change in [dict(conclusion="failure"), dict(head_sha="def"), dict(name="lint"),
+        for change in [dict(started_at=None), dict(conclusion="failure"), dict(head_sha="def"), dict(name="lint"),
                        dict(completed_at="2026-01-01T00:00:00Z")]:
             with self.subTest(change=change), self.assertRaises(ValueError):
                 compare(dict(total_count=3, check_runs=[self.checks[0], self.checks[1] | change,

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Diagnose a CI failure"
+  short_description: "Separate failures from symptoms"

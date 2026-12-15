@@ -4,7 +4,14 @@ import json
 import math
 import sys
 from datetime import datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+
+
+def price(value):
+    try:
+        return Decimal(value)
+    except InvalidOperation as exc:
+        raise argparse.ArgumentTypeError("Expected a decimal price") from exc
 
 
 def compare(data, job, github_rate=None, luxor_rate=None):
@@ -28,6 +35,8 @@ def compare(data, job, github_rate=None, luxor_rate=None):
     result = {"sha": sha, "job": job}
     costs = []
     for key, check, rate in zip(("github", "luxor"), pair, (github_rate, luxor_rate)):
+        if not all(isinstance(check.get(k), str) for k in ("started_at", "completed_at")):
+            raise ValueError("Missing job timestamps")
         start, end = (datetime.fromisoformat(check[k].replace("Z", "+00:00"))
                       for k in ("started_at", "completed_at"))
         seconds = (end - start).total_seconds()
@@ -49,8 +58,8 @@ def compare(data, job, github_rate=None, luxor_rate=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("job")
-    parser.add_argument("--github-usd-per-minute", type=Decimal)
-    parser.add_argument("--luxor-usd-per-minute", type=Decimal)
+    parser.add_argument("--github-usd-per-minute", type=price)
+    parser.add_argument("--luxor-usd-per-minute", type=price)
     args = parser.parse_args()
     try:
         print(json.dumps(compare(json.load(sys.stdin), args.job, args.github_usd_per_minute,
