@@ -60,3 +60,11 @@ Run `python3 -m unittest discover -v` and `npm test` for local tests. Both CI wo
 [See six paired trials, trace timings and costs](bench/RESULTS.md). The language benchmarks, fixed shard and fork experiment, and automatic planner are manual workflows. The small pilot test still runs on push. For a fresh test of the planner, run the automatic workflow twice on the same branch so its first run can supply history.
 
 [Large CI benchmark](bench/large/RESULTS.md) runs Zap, Zod and four Django suites. Use the manual Large CI workflows to repeat it.
+
+## Registry releases
+
+[registry.json](registry.json) lists the tasks, supported agents, source commit and SHA-256 for each file in a skill. The website and native CLI use reviewed copies. The standalone picker follows the pilot branch.
+
+1. Commit skill changes first. Run `node registry.mjs` at the reviewed commit and inspect the registry diff. The script reads tracked files only.
+2. Run `npm test` and publish the registry. In a shallow checkout, the test compares local files and prompts without fetching history.
+3. Copy the exact JSON to the CLI commands directory as `skills_registry.json` and the docs site as `src/lib/skills-registry.json`. Run each project's tests before releasing. Existing installations stay on their pinned revision until explicitly refreshed.

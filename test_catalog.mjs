@@ -90,3 +90,10 @@ test("the picker requests fresh assets whenever their content changes", () => {
   );
   assert.equal(result.status, 0, result.stderr);
 });
+
+test("registry includes current prompts and digests of all tracked skill files", () => {
+  const result = spawnSync(process.execPath, ["registry.mjs", "--check"], {
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+});
