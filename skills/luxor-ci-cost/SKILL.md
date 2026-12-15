@@ -11,7 +11,7 @@ Estimate CI compute spend for a specified period. Count each job attempt once, i
 2. Deduplicate by run, attempt and job ID. Use billed units when available. Otherwise round each attempt using that provider’s stated rule and multiply by the unit rate. Exclude waiting unless billed.
 3. Show units, rates, subtotals, unpriced jobs and coverage. With incomplete data, report only a known subtotal. Separate credits, storage and discounts. Compare savings only for like workloads with complete prices.
 
-For positive whole seconds billed per started minute, run the installed helper from this skill directory. Example for two attempts at $0.03 per minute, using only numeric inputs:
+For positive whole seconds billed per started minute, use the helper if installed. Otherwise calculate each rounded duration separately. This example uses two attempts at $0.03 per minute.
 
 ```sh
 python3 scripts/subtotal.py 0.03 31 65

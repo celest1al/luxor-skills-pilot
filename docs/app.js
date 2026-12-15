@@ -1,4 +1,4 @@
-import { agents, handoff, repo, tasks } from "./catalog.js?v=2bf3ecaf823e";
+import { agents, handoff, repo, tasks } from "./catalog.js?v=5abfea6cf068";
 const el = (id) => document.getElementById(id);
 const paths = {
   migrate:

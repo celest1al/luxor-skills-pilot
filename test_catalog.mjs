@@ -121,3 +121,14 @@ test("the public release carries the pilot signature over this exact registry", 
   });
   assert.equal(result.status, 0, result.stderr);
 });
+
+test("standalone requests work without a network fetch or an installed skill", () => {
+  const registry = JSON.parse(readFileSync("registry.json", "utf8"));
+  for (const task of registry.tasks) {
+    assert.equal(
+      task.prompt,
+      `If ${task.skill} is installed, use it. Otherwise follow this request directly. ${task.request}`,
+    );
+    assert.doesNotMatch(task.prompt, /https?:\/\//);
+  }
+});

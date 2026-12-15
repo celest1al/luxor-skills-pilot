@@ -18,7 +18,7 @@ Record the run links, elapsed time, test IDs, skips and known costs.
 - **Many independent files:** Start with [two shards](references/split.md). Each shard runs part of the suite.
 - **Repeated setup:** Consider [forking after setup](references/fork.md). Each copy resumes from the same prepared machine.
 
-**Advice only?** Return the proposed change, success target and rollback. Stop here.
+**Advice only?** Return the proposed change and success target. End with a specific rollback step, such as restoring the original test file. Stop here.
 
 ## 3. Test it
 

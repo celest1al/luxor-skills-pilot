@@ -32,7 +32,7 @@ export const tasks = [
     hint: "Test distribution and job forks",
     outcome: "One proposed change, how to measure it and how to undo it.",
     request:
-      "Review recent Luxor CI runs for this repository. Find the longest dependency path. Separate runner startup from setup and test time. Recommend one change, considering sharding or a fork only if useful. Explain how to verify every test still runs once. Advice only. Do not edit files or run jobs.",
+      "Review recent Luxor CI runs for this repository. Find the longest dependency path. Separate runner startup from setup and test time. Recommend one change, considering sharding or a fork only if useful. If one file dominates, split that file first. Verify every test ID runs exactly once. End with how to undo the change. Advice only. Do not edit files or run jobs.",
   },
   {
     id: "fork",
@@ -41,7 +41,7 @@ export const tasks = [
     hint: "Two isolated experiments",
     outcome: "A safety review and a cleanup plan for two copies.",
     request:
-      "Help me plan two experiments from a running Luxor sandbox. Ask for the parent ID and variants if missing. Check expiry, quota, shared writes and live connections without revealing secrets. Explain isolation, cost and cleanup. Stop before creating, changing or deleting any resource.",
+      "Help me plan two experiments from a running Luxor sandbox. Ask for the parent ID and variants if missing. Check expiry, quota, shared writes and live connections without revealing secrets. Block unsafe forks. Leave the parent intact. Explain isolation, cost and child cleanup. Stop before creating, changing or deleting any resource.",
   },
   {
     id: "analyze",
@@ -51,7 +51,7 @@ export const tasks = [
     outcome:
       "A bottleneck backed by run timings or a list of missing evidence.",
     request:
-      "Review GitHub Actions workflows and up to five recent successful runs of one workflow on the same branch and event. Separate waiting from execution. Count overlapping time once on the longest dependency path. Identify one bottleneck with evidence. With YAML alone, label hypotheses and ask for run links. Do not edit files or start jobs.",
+      "Review GitHub Actions workflows and up to five recent successful runs of one workflow on the same branch and event. Separate waiting from execution. Count overlapping time once on the longest dependency path. Name the longest job on that path and cite its duration. With YAML alone, label hypotheses and ask for run links. Do not edit files or start jobs.",
   },
   {
     id: "benchmark",
@@ -79,7 +79,7 @@ export const tasks = [
     hint: "Check five workflow safeguards",
     outcome: "An evidence table with pass, fail and unknown for each check.",
     request:
-      "Score one GitHub Actions workflow. Check explicit read-only token permissions, full SHA pins for external actions, explicit job timeouts, no continue-on-error on required tests and no secrets in pull request test jobs. Evaluate only the listed jobs. A single job can satisfy a check. Fail on a counterexample. Mark missing evidence or no applicable jobs unknown. Report passes over known checks and coverage out of five. Do not edit files or start jobs.",
+      "Score one GitHub Actions workflow. Check explicit read-only token permissions, full SHA pins for external actions, explicit job timeouts, no continue-on-error on required tests and no secrets in pull request test jobs. Evaluate only the listed jobs. A single job can satisfy a check. Fail on a counterexample. Write five rows first. Use P for pass, F for fail and U for missing or inapplicable. No PR jobs means row 5 is U. List the passing row numbers. Count them. Report P/(P+F) and coverage (P+F)/5. Do not edit files or start jobs.",
   },
   {
     id: "cost",
@@ -97,7 +97,7 @@ export const tasks = [
     hint: "Prepare a repository smoke test",
     outcome: "A minimal launch plan with an expiry and cleanup check.",
     request:
-      "Plan a disposable Luxor sandbox for this repository. Infer the runtime and package manager from project files. Ask about conflicting versions, budget or access. Propose a minimal smoke test, resource limits, expiry and cleanup. Never upload files or secrets. Stop before creating, changing or deleting resources. Do not edit files or run code.",
+      "Plan a disposable Luxor sandbox for this repository. Infer the runtime and package manager from project files. Ask which service, runtime, private access and budget to use. Even if blocked, outline a smoke test, limits, short expiry and how to terminate the new session. Never upload files or secrets. Stop before creating, changing or deleting resources. Do not edit files or run code.",
   },
   {
     id: "sandbox-optimize",
