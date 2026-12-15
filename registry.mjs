@@ -6,9 +6,9 @@ import { agents, repo, site, tasks } from "./docs/catalog.js";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const check = process.argv.includes("--check");
 const path = "registry.json";
-const revision = check
-  ? JSON.parse(readFileSync(path, "utf8")).revision
-  : git("rev-parse", "HEAD");
+const previous = JSON.parse(readFileSync(path, "utf8"));
+const release = check ? previous.release : (previous.release ?? 0) + 1;
+const revision = check ? previous.revision : git("rev-parse", "HEAD");
 if (!/^[a-f0-9]{40}$/.test(revision)) throw Error("Expected a full commit SHA");
 const files = git("ls-files", "skills").split("\n");
 const skills = [...new Set(tasks.map((task) => task.skill))].map((name) => {
@@ -42,7 +42,16 @@ const prompts = tasks.map((task) => ({
 }));
 const json =
   JSON.stringify(
-    { schemaVersion: 1, repo, revision, site, agents, skills, tasks: prompts },
+    {
+      schemaVersion: 1,
+      release,
+      repo,
+      revision,
+      site,
+      agents,
+      skills,
+      tasks: prompts,
+    },
     null,
     2,
   ) + "\n";

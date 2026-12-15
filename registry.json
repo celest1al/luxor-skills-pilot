@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
+  "release": 1,
   "repo": "celest1al/luxor-skills-pilot",
-  "revision": "56ce33c7b960a885ce8be431d29c9a0926568508",
+  "revision": "fcd3c4451f67de5146909df7911ae12e785dddd3",
   "site": "https://celest1al.github.io/luxor-skills-pilot/",
   "agents": {
     "codex": "Codex",
@@ -89,7 +90,7 @@
       "hint": "GitHub Actions → Luxor CI",
       "outcome": "A list of compatible jobs, runner changes and blockers.",
       "request": "Preview moving this repository from GitHub Actions to Luxor CI. Check CLI support and run only the migration dry run. List runner changes, skipped workflows and risky triggers. Leave files, access and CI settings unchanged. Do not push or start jobs.",
-      "prompt": "Read https://raw.githubusercontent.com/celest1al/luxor-skills-pilot/56ce33c7b960a885ce8be431d29c9a0926568508/skills/luxor-ci-migrate/SKILL.md and use its instructions. Resolve relative links from that URL. Preview moving this repository from GitHub Actions to Luxor CI. Check CLI support and run only the migration dry run. List runner changes, skipped workflows and risky triggers. Leave files, access and CI settings unchanged. Do not push or start jobs."
+      "prompt": "Read https://raw.githubusercontent.com/celest1al/luxor-skills-pilot/fcd3c4451f67de5146909df7911ae12e785dddd3/skills/luxor-ci-migrate/SKILL.md and use its instructions. Resolve relative links from that URL. Preview moving this repository from GitHub Actions to Luxor CI. Check CLI support and run only the migration dry run. List runner changes, skipped workflows and risky triggers. Leave files, access and CI settings unchanged. Do not push or start jobs."
     },
     {
       "id": "compare",
@@ -98,7 +99,7 @@
       "hint": "Time, cost and test coverage",
       "outcome": "A side-by-side report with links and a recommendation.",
       "request": "Compare GitHub Actions and Luxor CI for the same commit and event in this repository. Ask for the run links if the pair is unclear. Check tests and skips. Separate waiting, setup and execution. Label estimated costs and leave unknown prices blank. Do not start new runs or change files.",
-      "prompt": "Read https://raw.githubusercontent.com/celest1al/luxor-skills-pilot/56ce33c7b960a885ce8be431d29c9a0926568508/skills/luxor-ci-migrate/SKILL.md and use its instructions. Resolve relative links from that URL. Compare GitHub Actions and Luxor CI for the same commit and event in this repository. Ask for the run links if the pair is unclear. Check tests and skips. Separate waiting, setup and execution. Label estimated costs and leave unknown prices blank. Do not start new runs or change files."
+      "prompt": "Read https://raw.githubusercontent.com/celest1al/luxor-skills-pilot/fcd3c4451f67de5146909df7911ae12e785dddd3/skills/luxor-ci-migrate/SKILL.md and use its instructions. Resolve relative links from that URL. Compare GitHub Actions and Luxor CI for the same commit and event in this repository. Ask for the run links if the pair is unclear. Check tests and skips. Separate waiting, setup and execution. Label estimated costs and leave unknown prices blank. Do not start new runs or change files."
     },
     {
       "id": "optimize",
@@ -107,7 +108,7 @@
       "hint": "Test distribution and job forks",
       "outcome": "One proposed change, how to measure it and how to undo it.",
       "request": "Review recent Luxor CI runs for this repository. Find the longest dependency path. Separate runner startup from setup and test time. Recommend one change, considering sharding or a fork only if useful. Explain how to verify every test still runs once. Advice only. Do not edit files or run jobs.",
-      "prompt": "Read https://raw.githubusercontent.com/celest1al/luxor-skills-pilot/56ce33c7b960a885ce8be431d29c9a0926568508/skills/luxor-ci-optimize/SKILL.md and use its instructions. Resolve relative links from that URL. Review recent Luxor CI runs for this repository. Find the longest dependency path. Separate runner startup from setup and test time. Recommend one change, considering sharding or a fork only if useful. Explain how to verify every test still runs once. Advice only. Do not edit files or run jobs."
+      "prompt": "Read https://raw.githubusercontent.com/celest1al/luxor-skills-pilot/fcd3c4451f67de5146909df7911ae12e785dddd3/skills/luxor-ci-optimize/SKILL.md and use its instructions. Resolve relative links from that URL. Review recent Luxor CI runs for this repository. Find the longest dependency path. Separate runner startup from setup and test time. Recommend one change, considering sharding or a fork only if useful. Explain how to verify every test still runs once. Advice only. Do not edit files or run jobs."
     },
     {
       "id": "fork",
@@ -116,7 +117,7 @@
       "hint": "Two isolated experiments",
       "outcome": "A safety review and a cleanup plan for two copies.",
       "request": "Help me plan two experiments from a running Luxor sandbox. Ask for the parent ID and variants if missing. Check expiry, quota, shared writes and live connections without revealing secrets. Explain isolation, cost and cleanup. Stop before creating, changing or deleting any resource.",
-      "prompt": "Read https://raw.githubusercontent.com/celest1al/luxor-skills-pilot/56ce33c7b960a885ce8be431d29c9a0926568508/skills/luxor-sandbox-fork/SKILL.md and use its instructions. Resolve relative links from that URL. Help me plan two experiments from a running Luxor sandbox. Ask for the parent ID and variants if missing. Check expiry, quota, shared writes and live connections without revealing secrets. Explain isolation, cost and cleanup. Stop before creating, changing or deleting any resource."
+      "prompt": "Read https://raw.githubusercontent.com/celest1al/luxor-skills-pilot/fcd3c4451f67de5146909df7911ae12e785dddd3/skills/luxor-sandbox-fork/SKILL.md and use its instructions. Resolve relative links from that URL. Help me plan two experiments from a running Luxor sandbox. Ask for the parent ID and variants if missing. Check expiry, quota, shared writes and live connections without revealing secrets. Explain isolation, cost and cleanup. Stop before creating, changing or deleting any resource."
     }
   ]
 }

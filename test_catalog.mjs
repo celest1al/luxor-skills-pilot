@@ -97,3 +97,10 @@ test("registry includes current prompts and digests of all tracked skill files",
   });
   assert.equal(result.status, 0, result.stderr);
 });
+
+test("the public release carries the pilot signature over this exact registry", () => {
+  const result = spawnSync(process.execPath, ["sign-registry.mjs", "--check"], {
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+});

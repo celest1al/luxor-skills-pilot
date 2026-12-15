@@ -63,8 +63,11 @@ Run `python3 -m unittest discover -v` and `npm test` for local tests. Both CI wo
 
 ## Registry releases
 
-[registry.json](registry.json) lists the tasks, supported agents, source commit and SHA-256 for each file in a skill. The website and native CLI use reviewed copies. The standalone picker follows the pilot branch.
+The native CLI can refresh skills without a CLI release. It verifies [release.json](release.json) against the pilot signing key, caches the signed catalog and checks installed files before replacing them. The [registry](registry.json) includes the source commit, prompts, file contents and SHA-256 digests.
 
-1. Commit skill changes first. Run `node registry.mjs` at the reviewed commit and inspect the registry diff. The script reads tracked files only.
-2. Run `npm test` and publish the registry. In a shallow checkout, the test compares local files and prompts without fetching history.
-3. Copy the exact JSON to the CLI commands directory as `skills_registry.json` and the docs site as `src/lib/skills-registry.json`. Run each project's tests before releasing. Existing installations stay on their pinned revision until explicitly refreshed.
+1. Commit the reviewed skill and catalog changes locally. Run `node registry.mjs` once to increment the release number and pin the source revision.
+2. Review the registry diff. Run `node sign-registry.mjs` with the pilot SSH signing key configured in Git. It uses the `luxor-skills` namespace. Never commit a private key.
+3. Run `npm test`. Commit the registry and signed release together and push both commits. Run `luxor skills check` to verify availability and `luxor skills update` to refresh existing managed installations.
+4. Refresh the docs snapshot in `src/lib/skills-registry.json` when publishing documentation. The bundled CLI snapshot is an offline fallback. Changing the trusted signing key requires a CLI update.
+
+The standalone picker follows the pilot branch. Its GitHub CLI and npx installs use those tools’ own update mechanisms.
