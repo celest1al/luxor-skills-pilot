@@ -15,7 +15,6 @@ const browser = await chromium.launch({
   executablePath: await binary.executablePath(),
   args: binary.args,
 });
-const explicit = process.argv.includes("--close-context");
 const started = performance.now();
 let page;
 try {
@@ -63,16 +62,18 @@ try {
   console.log("PASS mobile/navigation");
 } finally {
   const end = performance.now();
-  if (explicit && page) await page.context().close();
-  const closed = performance.now();
-  await browser.close();
-  console.log(
-    "PHASE browser",
-    JSON.stringify({
-      explicit,
-      checks_ms: Math.round(end - started),
-      context_ms: Math.round(closed - end),
-      close_ms: Math.round(performance.now() - closed),
-    }),
-  );
+  try {
+    if (page) await page.context().close();
+  } finally {
+    const closed = performance.now();
+    await browser.close();
+    console.log(
+      "PHASE browser",
+      JSON.stringify({
+        checks_ms: Math.round(end - started),
+        context_ms: Math.round(closed - end),
+        close_ms: Math.round(performance.now() - closed),
+      }),
+    );
+  }
 }
