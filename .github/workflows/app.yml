@@ -75,7 +75,7 @@ jobs:
         id: pip
         with:
           path: ~/.cache/pip
-          key: trial-py312-v2-${{ hashFiles('ci/requirements.txt') }}
+          key: trial-py312-v3-${{ hashFiles('ci/requirements.txt') }}
       - run: echo "PIP_HIT=${{ steps.pip.outputs.cache-hit }}"
       - run: python -m pip install -r ci/requirements.txt
       - run: bash ci/services.sh
