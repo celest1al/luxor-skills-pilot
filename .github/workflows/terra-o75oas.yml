@@ -1,0 +1,52 @@
+name: github trial trial/terra-o75oas
+'on':
+  push:
+    branches:
+    - trial/terra-o75oas
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        persist-credentials: false
+    - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+      with:
+        go-version: 1.25.5
+        cache: false
+    - run: bash bench/run.sh go
+    name: github / go
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: 3.12.9
+    - run: bash bench/run.sh python
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        path: bench/python/reports/junit.xml
+        name: github-python-junit-0
+        if-no-files-found: error
+      if: always()
+    name: github / python
+  typescript:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: 22.14.0
+    - run: bash bench/run.sh typescript
+    - run: sha256sum bench/typescript/dist/archive.js
+    name: github / typescript
+concurrency:
+  group: github-trial/terra-o75oas-${{ github.workflow }}
+  cancel-in-progress: false
