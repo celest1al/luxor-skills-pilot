@@ -1,0 +1,16 @@
+name: Pilot tests Luxor trial
+on:
+  push:
+    branches: [trial/luxor-migrate]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Luxor pilot tests
+    runs-on: luxor-ubuntu-medium-4c-8g
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -v
+      - run: node --test test_catalog.mjs

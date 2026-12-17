@@ -1,5 +1,7 @@
-name: Pilot tests (Luxor shadow)
-on: [push]
+name: Pilot tests
+on:
+  push:
+    branches: [trial/luxor-migrate]
 permissions:
   contents: read
 jobs:
