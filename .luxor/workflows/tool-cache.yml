@@ -1,0 +1,38 @@
+name: Luxor runtime cache probe
+on:
+  push:
+    branches: [trial/tool-cache]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: luxor-ubuntu-medium-4c-8g
+    timeout-minutes: 4
+    steps:
+      - name: Inventory before setup
+        run: |
+          echo "PROBE arch=$(uname -m) default=$(node -v || echo absent)"
+          for dir in "${RUNNER_TOOL_CACHE:-}" /opt/hostedtoolcache; do
+            [ -n "$dir" ] || continue
+            echo "PROBE root=$dir"
+            for tool in node Python; do
+              if [ -d "$dir/$tool" ]; then
+                find "$dir/$tool" -maxdepth 2 -name '*.complete' -printf 'PROBE %p\n' | sort | head -60
+              fi
+            done
+          done
+      - name: Resolve Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - run: echo "PROBE major=$(node -v)"
+      - name: Resolve pinned Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.14.0"
+      - run: test "$(node -v)" = v22.14.0
+      - name: Resolve pinned Node again
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.14.0"
+      - run: test "$(node -v)" = v22.14.0
