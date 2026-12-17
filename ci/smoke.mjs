@@ -15,8 +15,11 @@ const browser = await chromium.launch({
   executablePath: await binary.executablePath(),
   args: binary.args,
 });
+const explicit = process.argv.includes("--close-context");
+const started = performance.now();
+let page;
 try {
-  const page = await browser.newPage({
+  page = await browser.newPage({
     viewport: { width: 1280, height: 840 },
   });
   page.setDefaultTimeout(6000);
@@ -59,5 +62,17 @@ try {
   assert.deepEqual(errors, []);
   console.log("PASS mobile/navigation");
 } finally {
+  const end = performance.now();
+  if (explicit && page) await page.context().close();
+  const closed = performance.now();
   await browser.close();
+  console.log(
+    "PHASE browser",
+    JSON.stringify({
+      explicit,
+      checks_ms: Math.round(end - started),
+      context_ms: Math.round(closed - end),
+      close_ms: Math.round(performance.now() - closed),
+    }),
+  );
 }
