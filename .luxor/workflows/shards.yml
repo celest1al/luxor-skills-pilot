@@ -69,3 +69,4 @@ jobs:
           python -m pip install -r requirements.txt
           pytest -v --junitxml=reports/serial.xml
           python ../../ci/parity.py
+          python ../../ci/check-parity.py
