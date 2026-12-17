@@ -13,7 +13,7 @@ for alias in DATABASES:
 PY
 cat > tests/record.py <<'PY'
 import runpy, unittest
-for method, status in [("addSuccess","passed"),("addSkip","skipped")]:
+for method, status in [("addSuccess","passed"),("addSkip","skipped"),("addExpectedFailure","xfail")]:
     original = getattr(unittest.TextTestResult,method)
     def record(self, test, *args, original=original, status=status):
         print("DJANGO_CASE", status, test.id(), flush=True)
